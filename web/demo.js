@@ -1,7 +1,8 @@
 import {Globe, clamp} from "./globe.js";
+import {GlitchTiming, Interference} from "./interference.js";
 
 const canvas = document.querySelector("#eye");
-const ctx = canvas.getContext("2d", {alpha: false});
+const ctx = canvas.getContext("2d", {alpha: false, willReadFrequently: true});
 const W = canvas.width, H = canvas.height;
 const blinkButton = document.querySelector("#blink");
 const glitchButton = document.querySelector("#glitch");
@@ -49,14 +50,14 @@ function sampleTrack(track, time) {
 }
 
 async function start() {
-  const [material, glyphs, rim, closed, drift, points, track] = await Promise.all([
-    image("globe.png"), image("glyphs.png"), image("rim.webp"), image("closed.webp"),
-    image("drift.webp"), data("web/textures/aperture.json"), data("assets/reference-motion.json")
+  const [material, glyphs, rim, closed, drift, shadows, points, track] = await Promise.all([
+    image("globe.png"), image("glyphs.png"), image("rim.webp?v=2"), image("closed.webp?v=2"),
+    image("drift.webp?v=2"), image("shadows.webp"),
+    data("web/textures/aperture.json"), data("assets/reference-motion.json")
   ]);
   const globe = new Globe(material);
-  const skin = new Path2D();
-  skin.rect(0,0,W,H);
-  skin.addPath(boundary(points,0,0));
+  const interference = new Interference(drift, rim, document.documentElement.dataset.eye === "blue");
+  const timing = new GlitchTiming();
   const upperPlate = new Path2D();
   upperPlate.moveTo(0,0);
   upperPlate.lineTo(0,points[0][1]);
@@ -64,10 +65,9 @@ async function start() {
   upperPlate.lineTo(W,points[points.length-1][2]);
   upperPlate.lineTo(W,0);
   upperPlate.closePath();
-  const pattern = ctx.createPattern(drift,"repeat");
   let time = 0, last = 0, raf = 0;
   let x = -.16, y = -.05, targetX = x, targetY = y;
-  let lastInput = -Infinity, lastBlink = -Infinity, lastGlitch = -Infinity;
+  let lastInput = -Infinity, lastBlink = -Infinity;
   let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let contact = null;
 
@@ -75,8 +75,10 @@ async function start() {
     const [idleX,idleY,pupil,recordedBlink] = sampleTrack(track,time);
     const attention = Math.exp(-2.6*Math.max(0,time-lastInput-2.5));
     const smooth = -Math.expm1(-dt*(9+13*attention));
+    const previousX = x, previousY = y;
     x += (idleX+(targetX-idleX)*attention-x)*smooth;
     y += (idleY+(targetY-idleY)*attention-y)*smooth;
+    const speed = dt > 0 ? Math.hypot(x-previousX, y-previousY)/dt : 0;
     const age = time-lastBlink;
     const blink = clamp(Math.min(age/.085,(.32-age)/.20),0,1);
     const closure = Math.max(.012+.038*Math.max(0,y), recordedBlink,
@@ -111,32 +113,11 @@ async function start() {
       ctx.restore();
     }
 
+    interference.apply(ctx, time, timing.strength(time, speed));
     ctx.save();
-    ctx.clip(skin,"evenodd");
-    ctx.globalCompositeOperation = "lighter";
-    ctx.scale(2,2);
-    const dx = (21*time+7*Math.sin(time*.8)) % drift.width;
-    const dy = (10*time+6*Math.cos(time*.64)) % drift.height;
-    ctx.translate(-dx,-dy);
-    ctx.fillStyle = pattern;
-    ctx.fillRect(dx,dy,W/2,H/2);
+    ctx.globalCompositeOperation = "multiply";
+    ctx.drawImage(shadows, 0, 0);
     ctx.restore();
-
-    const burst = clamp(1-(time-lastGlitch)/.8,0,1);
-    const ambient = Math.max(0,1-Math.abs(time%2.83-1.21)/.32);
-    const strength = Math.max(burst,.53*ambient);
-    for (let i=0; i<4+Math.floor(5*burst); i++) {
-      const phase = i<4 ? time*.23*(i%2 ? -.73 : 1) + i*.269
-                        : Math.floor(time*21)*.373 + i*.191;
-      const sy = Math.floor(((phase%1+1)%1)*(H-30));
-      const h = Math.round((i===0 ? 13 : 4+i%5)+12*strength);
-      const shift = Math.round((i%2 ? -1 : 1)*(3+3*Math.sin(time*3+i)+38*strength));
-      ctx.save();
-      if (strength<.2) ctx.clip(skin,"evenodd");
-      ctx.globalAlpha = .64;
-      ctx.drawImage(canvas,0,sy,W,h,shift,sy,W,h);
-      ctx.restore();
-    }
     ctx.save();
     ctx.textAlign = "right";
     ctx.font = '17px "Arial", sans-serif';
@@ -148,8 +129,7 @@ async function start() {
 
   function frame(now) {
     const dt = last ? Math.min(.08,(now-last)/1000) : 0;
-    // Keep the native resolution while limiting raster work on mobile displays.
-    if (!last || now-last >= 1000/35) {
+    if (!last || now-last >= 1000/60 - 1) {
       time += dt;
       render(dt);
       last = now;
@@ -172,7 +152,7 @@ async function start() {
     lastInput = time;
   }
   function blink() { if (!paused) lastBlink = time; }
-  function glitch() { if (!paused) lastGlitch = time; }
+  function glitch() { if (!paused) timing.trigger(time); }
   function togglePause() { paused = !paused; playback(); }
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0) return;

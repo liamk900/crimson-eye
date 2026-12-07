@@ -58,17 +58,16 @@ tiles = globe.tiles[47, 0, :, :, :, 1].astype(float)
 strokes = np.uint8(255 * tiles / tiles.max())
 mask = strokes[globe.glyph].transpose(0, 2, 1, 3).reshape(scene.skin.shape)
 save("glyphs.png", mask)
+shadows = np.full_like(scene.rim, 255)
 for region, gain in scene.corner_shadows:
-    for plate in (scene.rim, scene.closed):
-        corner = plate[region]
-        cv2.multiply(corner, gain, dst=corner, scale=1 / 255)
+    shadows[region] = gain
+save("shadows.webp", shadows, (cv2.IMWRITE_WEBP_QUALITY, 101))
 rim = cv2.cvtColor(scene.rim, cv2.COLOR_BGR2BGRA)
 rim[:, :, 3] = 255 * scene.skin
 save("rim.webp", rim, (cv2.IMWRITE_WEBP_QUALITY, 89))
 save("closed.webp", scene.closed, (cv2.IMWRITE_WEBP_QUALITY, 89))
 field = scene.field[:scene.field.shape[0] // 2, :scene.field.shape[1] // 2]
-save("drift.webp", cv2.resize(field, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA),
-     (cv2.IMWRITE_WEBP_QUALITY, 90))
+save("drift.webp", field, (cv2.IMWRITE_WEBP_QUALITY, 101))
 samples = scene.lid_samples
 bounds = np.column_stack((scene.x[samples], scene.top[samples], scene.bottom[samples]))
 (OUT / "aperture.json").write_text(json.dumps(bounds.round(1).tolist(), separators=(",", ":")) + "\n",
