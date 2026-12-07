@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GitHub Crimson Eye",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/github_crimson_eye.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
