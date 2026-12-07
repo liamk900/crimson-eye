@@ -2,7 +2,11 @@
 
 A crimson iris follows your cursor through a field of flickering ASCII. The lids blink over the moving globe while red and cyan interference sweeps across the frame. Rendered in real time with Python, NumPy, and OpenCV.
 
-![Crimson Eye looking around and blinking, with the noah.tech signature in the upper right](assets/crimson-eye.gif)
+**[Launch the interactive browser demo →](https://liamk900.github.io/crimson-eye/)**
+
+Move your pointer or drag to guide the eye. Click or tap to blink. The demo also has glitch and pause controls.
+
+[![Crimson Eye looking around and blinking, with the noah.tech signature in the upper right](assets/crimson-eye.gif)](https://liamk900.github.io/crimson-eye/)
 
 ## Run locally
 

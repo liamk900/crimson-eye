@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --bg: #100e10;
+  --paper: #ede7e4;
+  --muted: #b5aaa8;
+  --accent: #e87b75;
+  --line: #3b3032;
+  font: 15px/1.45 "DM Sans", system-ui, sans-serif;
+}
+:root[data-eye="blue"] { --bg: #0c1015; --paper: #e7edf4; --muted: #a9b4c4; --accent: #8ab9ed; --line: #2e3947; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; align-items: center; background: var(--bg); color: var(--paper); }
+main { width: min(1120px, calc(100% - 64px), max(660px, calc((100svh - 180px) * 1.573))); margin: 0 auto; padding: 28px 0; }
+header, footer, .actions { display: flex; align-items: center; }
+header, footer { justify-content: space-between; gap: 20px; }
+header { padding: 0 0 16px; }
+h1 { font: 400 clamp(32px, 4vw, 54px)/1.05 "Instrument Serif", Georgia, serif; letter-spacing: -.045em; margin: 0; }
+h1 em { color: var(--accent); font-weight: 400; }
+a { color: var(--muted); text-underline-offset: 4px; }
+a:hover { color: var(--paper); }
+.stage { position: relative; background: #08070a; border: 1px solid var(--line); }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 1120 / 712; touch-action: none; cursor: crosshair; }
+canvas:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#status { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; text-align: center; padding: 24px; }
+#status[hidden] { display: none; }
+footer { padding: 15px 0 0; flex-wrap: wrap; }
+.hint { margin: 0; color: var(--muted); font-size: .9rem; }
+.actions { gap: 7px; }
+button { font: inherit; font-size: .86rem; color: var(--paper); background: transparent; border: 1px solid var(--line); border-radius: 5px; padding: 8px 14px; cursor: pointer; min-height: 38px; }
+button:hover { border-color: var(--muted); }
+button:active, button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 650px) {
+  main { width: calc(100% - 28px); padding: 23px 0; }
+  footer { align-items: flex-start; gap: 12px; }
+  .actions { flex-wrap: wrap; }
+  button { min-height: 44px; }
+}

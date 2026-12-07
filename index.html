@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-eye="crimson">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive crimson ASCII eye by noah.tech. Move to guide its gaze, tap to blink, or trigger a glitch.">
+  <title>Crimson Eye · noah.tech</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="web/demo.css">
+  <script type="module" src="web/demo.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Crimson <em>Eye</em></h1>
+      <a href="https://github.com/liamk900/crimson-eye">Source code <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="stage">
+      <canvas id="eye" width="1120" height="712" tabindex="0" aria-label="Interactive crimson ASCII eye" aria-describedby="guide keys">
+        Crimson Eye follows your pointer and blinks when you click.
+      </canvas>
+      <p id="status" role="status">Loading the eye…</p>
+      <noscript><p>Enable JavaScript to interact with the eye.</p></noscript>
+    </div>
+    <footer>
+      <p class="hint" id="guide">Move or drag to look. Click or tap to blink.</p>
+      <span class="sr-only" id="keys">Focus the eye and use the arrow keys to look, B to blink, G to glitch, or Space to pause.</span>
+      <div class="actions" role="group" aria-label="Animation controls">
+        <button id="blink" disabled>Blink</button>
+        <button id="glitch" disabled>Glitch</button>
+        <button id="pause" aria-pressed="false" disabled>Pause</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
