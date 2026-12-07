@@ -1,4 +1,4 @@
-# GitHub Crimson Eye
+# Crimson Eye
 
 A crimson iris follows your cursor through a field of flickering ASCII. The lids blink over the moving globe while red and cyan interference sweeps across the frame. Rendered in real time with Python, NumPy, and OpenCV.
 
@@ -17,7 +17,7 @@ Use Python 3.10 or later on a desktop with a graphical display. From the project
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe github_crimson_eye.py
+.\.venv\Scripts\python.exe crimson_eye.py
 ```
 
 **macOS or Linux**
@@ -25,7 +25,7 @@ py -m venv .venv
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python github_crimson_eye.py
+.venv/bin/python crimson_eye.py
 ```
 
 In VS Code, open this folder with the Python extension installed. After setup, choose `.venv` under **Python: Select Interpreter**. Press **Ctrl+Shift+B** to run or **F5** to debug.

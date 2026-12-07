@@ -2,10 +2,10 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "GitHub Crimson Eye",
+      "label": "Crimson Eye",
       "type": "process",
       "command": "${command:python.interpreterPath}",
-      "args": ["${workspaceFolder}/github_crimson_eye.py"],
+      "args": ["${workspaceFolder}/crimson_eye.py"],
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": []
     }

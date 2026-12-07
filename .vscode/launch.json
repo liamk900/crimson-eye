@@ -2,10 +2,10 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "GitHub Crimson Eye",
+      "name": "Crimson Eye",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/github_crimson_eye.py",
+      "program": "${workspaceFolder}/crimson_eye.py",
       "console": "integratedTerminal",
       "justMyCode": true
     }

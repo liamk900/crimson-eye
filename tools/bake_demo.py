@@ -14,7 +14,7 @@ from python_scene import Scene
 OUT = ROOT / "web" / "textures"
 OUT.mkdir(parents=True, exist_ok=True)
 globe, scene = Globe(), Scene()
-blue = (ROOT / "github_blue_eye.py").is_file()
+blue = (ROOT / "blue_eye.py").is_file()
 
 
 def save(name, image, options=()):
